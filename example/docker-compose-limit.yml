@@ -1,0 +1,7 @@
+services:
+  lab:
+    image: alpine
+    container_name: lab
+    command: sh -c "while true; do sleep 1000; done"
+    cpus: 0.5
+    mem_limit: 128m

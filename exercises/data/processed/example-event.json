@@ -1,0 +1,12 @@
+{
+  "source": "sensor-a",
+  "event_type": "temperature",
+  "value": 31.8,
+  "unit": "celsius",
+  "metadata": {
+    "line": "A",
+    "station": "ST-01"
+  },
+  "processed": true,
+  "risk_score": 1
+}

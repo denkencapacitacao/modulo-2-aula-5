@@ -1,0 +1,42 @@
+services:
+  ingestor:
+    build: ./ingestor
+    container_name: lab-ingestor
+    volumes:
+      - ./data/input:/data/input
+      - ./data/staging:/data/staging
+    networks:
+      - pipeline_net
+
+  processor:
+    build: ./processor
+    container_name: lab-processor
+    volumes:
+      - ./data/staging:/data/staging
+      - ./data/processed:/data/processed
+    networks:
+      - pipeline_net
+
+  sanitizer:
+    build: ./sanitizer
+    container_name: lab-sanitizer
+    volumes:
+      - ./data/processed:/data/processed
+      - ./data/safe:/data/safe
+    networks:
+      - pipeline_net
+
+  exporter:
+    build: ./exporter
+    container_name: lab-exporter
+    volumes:
+      - ./data/safe:/data/safe
+      - ./data/output:/data/output
+    networks:
+      - pipeline_net
+    ports:
+      - "8088:8088"
+
+networks:
+  pipeline_net:
+    driver: bridge

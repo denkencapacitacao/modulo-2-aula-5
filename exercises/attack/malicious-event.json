@@ -1,0 +1,12 @@
+{
+  "source": "external-device",
+  "event_type": "diagnostic",
+  "message": "Suspicious event from unknown device",
+  "command": "rm -rf /",
+  "shell": "/bin/sh",
+  "payload_b64": "ZXhhbXBsZQ==",
+  "metadata": {
+    "station": "line-01",
+    "severity": "high"
+  }
+}
